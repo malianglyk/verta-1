@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
+<title>VERTA-1 | High-rise glass cleaning robot</title>
+<meta name="description" content="Explore a student-built robot for cleaning high-rise glass, its bench tests and a proposed ground-floor pilot in Shanghai.">
+<meta name="theme-color" content="#03070c">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="mark.svg">
+<link rel="preload" href="assets/wall.webp" as="image">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="viewer.css">
+<link rel="stylesheet" href="presentation.css">
+<script src="assets/three.min.js" defer></script>
+<script src="assets/verta-model.js" defer></script>
+<script src="motion.js" defer></script>
+<script src="viewer.js" defer></script>
+<script src="evidence.js" defer></script>
+<script src="site.js" defer></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="symbols" aria-hidden="true">
+<defs>
+<symbol id="logotype" viewBox="0 0 224 36">
+<path fill="currentColor" d="M0 6h9.3l12.5 19L45 1h6L22.9 35h-4zM47 6h34v5.5H47zM47 17h29v5H47zM47 28h34v5.5H47zM91 6h30q8.5 0 8.5 8.8v1q0 8-8.5 8h-2.4l13.2 9.7h-11.2l-14.7-11.4v-3h13.4q3 0 3-3v-1.6q0-3-3-3H98v22h-7zM137 6h40v5.6h-16v21.9h-7.6V11.6H137zM174 33.5L195 6h6.5L223 33.5h-9.4L198 12.9l-15.1 20.6z"/>
+</symbol>
+<symbol id="go" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="m3 8 9 9 9-9"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m4 4 16 16M4 20 20 4"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 3.2v17.6L21 12z"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M2 9V3h6m8 0h6v6M2 15v6h6m8 0h6v-6"/></symbol>
+<symbol id="world" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.4" ry="10"/><path d="M2 12h20"/></symbol>
+</defs></svg>
+<a href="#home" class="skip" data-zh="跳到正文">Skip to content</a>
+<header>
+  <a href="#home" class="brand" aria-label="Verta home" data-label="Verta 首页"><svg aria-hidden="true"><use href="#logotype"/></svg></a>
+  <nav aria-label="Main" data-label="主导航">
+    <a href="#mission" data-zh="使命">Mission</a>
+    <a href="#robot" data-zh="机器人">The robot</a>
+    <a href="#testing" data-zh="实验">Testing</a>
+    <a href="#impact" data-zh="公众影响">Impact</a>
+    <a href="#pilot" data-zh="试点">Pilot</a>
+    <a href="#team" data-zh="团队">Team</a>
+  </nav>
+  <div class="tools">
+    <button class="lang" aria-label="切换到中文" data-label="Switch to English"><svg class="icon"><use href="#world"/></svg><span data-zh="EN">中文</span></button>
+    <button class="menu" aria-label="Open menu" data-label="打开菜单" aria-haspopup="dialog" data-dialog="menu"><i></i><i></i><i></i></button>
+  </div>
+</header>
+<main>
+<section id="home" class="scene hero" aria-labelledby="title">
+  <img class="backdrop" src="assets/wall.webp" alt="Concept of VERTA-1 lying flat against vertical glass, with its own roller motor, above the Shanghai skyline" data-alt="概念图中，机器人横向布置，滚刷由独立电机驱动，底盘紧贴上海高楼的垂直玻璃幕墙。" fetchpriority="high">
+  <div class="copy intro">
+    <h1 id="title">VERTA-1</h1>
+    <p data-zh="为高层幕墙设计的清洁机器人，擦完每扇窗，再拍照复查。">A high-rise window cleaning robot designed to check its own work.</p>
+    <div class="actions">
+      <a class="button" href="#robot" data-zh="拆解 3D 模型">Explore in 3D</a>
+      <button class="watch" data-dialog="film"><span class="circle"><svg class="icon"><use href="#play"/></svg></span><span data-zh="观看实验">Watch tests</span></button>
+    </div>
+  </div>
+  <a href="#mission" class="scroll" aria-label="Scroll to mission" data-label="下滑了解使命"><svg class="icon"><use href="#down"/></svg></a>
+  <button class="caption" data-gallery="0"><span data-zh="概念效果图">Concept render</span><svg class="icon"><use href="#expand"/></svg></button>
+</section>
+<section id="mission" class="scene mission" aria-labelledby="why">
+  <img class="backdrop" src="assets/glass.webp" alt="" loading="lazy">
+  <div class="copy">
+    <h2 id="why" data-zh="到底是哪扇窗？">Which window?</h2>
+    <p data-zh="在三十层楼高的地方，漏擦一道水痕，可能就要再悬空作业一次。等风雨过去，清洁工还得从整面幕墙里找回那一块玻璃。">Thirty floors up, one missed streak can mean another trip on ropes. When the weather clears, a crew still has to find that one pane.</p>
+    <p data-zh="我们的想法是给每扇窗编号，把同一角度拍摄的清洁前后照片存到一起。班组能定位返工点，物业也能在撤场前确认结果。">We want to give each pane an ID and a pair of photos from the same angle. Crews could find the spot again and managers could check the result before the crew packs up.</p>
+    <button class="button" data-dialog="panel" data-zh="模拟复查 B7 窗">Inspect pane B7</button>
+  </div>
+</section>
+<section id="robot" class="mechanical" aria-labelledby="how">
+  <div class="mechIntro">
+    <h2 id="how" data-zh="机身内部">Inside VERTA-1</h2>
+    <div class="systems" aria-label="Subsystems" data-label="子系统" role="group">
+      <button data-mode="all" data-zh="整机">All</button>
+      <button data-mode="grip" data-zh="负压">Suction</button>
+      <button data-mode="drive" data-zh="行走">Drive</button>
+      <button data-mode="clean" data-zh="滚刷">Roller</button>
+      <button data-mode="water" data-zh="供水">Water</button>
+      <button data-mode="frame" data-zh="机架">Frame</button>
+      <button data-mode="vision" data-zh="视觉">Vision</button>
+    </div>
+  </div>
+  <div class="mechAbout">
+    <div class="mechInfo" aria-live="polite"><h3 id="partTitle"></h3><p id="partText"></p></div>
+    <button class="text-link" id="openFigure" data-gallery="1"><span></span><svg class="icon"><use href="#go"/></svg></button>
+    <div class="inspect">
+      <label for="components" data-zh="选择模型中的零件">Inspect a part</label>
+      <div class="selectBox"><select id="components"></select><svg class="icon"><use href="#down"/></svg></div>
+      <div class="partCmd"><button id="solo" disabled data-zh="单独查看">Isolate</button><button id="hidePart" disabled data-zh="隐藏零件">Hide part</button><button id="showAll" data-zh="恢复整机">Restore all</button></div>
+    </div>
+  </div>
+  <div id="modelStage">
+    <div class="tools3d">
+      <span class="visibleCount" aria-live="polite"></span>
+      <div class="viewCmd">
+        <button id="under" data-zh="看底面">Underside</button>
+        <button id="less" data-label="缩小" aria-label="Zoom out">−</button>
+        <button id="more" data-label="放大" aria-label="Zoom in">+</button>
+        <button id="home3d" data-label="还原视角" aria-label="Reset view"><svg class="icon" viewBox="0 0 24 24"><path d="M4 10a8.3 8.3 0 1 1 1 7M4 4v6h6"/></svg></button>
+        <button id="wide" aria-label="Expand 3D viewer" data-label="放大三维视图"><svg class="icon"><use href="#expand"/></svg></button>
+      </div>
+    </div>
+    <div id="renderBox">
+      <canvas id="cad" tabindex="0" aria-label="Interactive SolidWorks model. Drag or use arrow keys to rotate. Select a part to inspect it." data-label="交互装配体，拖动或按方向键旋转，点选零件可查看名称。"></canvas>
+      <canvas id="flow" aria-hidden="true" hidden></canvas>
+      <img alt="Comparison of manually annotated stains and predicted boxes" data-alt="污渍检测与人工标注对比" id="visionPhoto" src="assets/comparison.webp" hidden>
+      <span id="tooltip"></span>
+    </div>
+    <div id="motionBar" hidden>
+      <button id="run" aria-controls="cad flow"></button>
+      <div id="key"></div>
+      <button id="focusPart"></button>
+    </div>
+    <div id="explodeBar">
+      <button id="explode" data-zh="一键拆解">Explode</button>
+      <input aria-label="Exploded view" data-label="调节拆解程度" id="spread" type="range" min="0" max="100" step="1" value="0">
+      <output id="percent" for="spread">0%</output>
+    </div>
+    <div class="viewHint" data-zh="拖动旋转 · 点选零件 · 双指或加减按钮缩放">Drag to rotate · Click a part to inspect · Pinch or use + / − to zoom</div>
+    <p class="figureNote" data-zh="图 9 · 人工标注与电脑端识别结果">Fig. 9 · Manual annotations and computer predictions</p>
+  </div>
+</section>
+
+<section id="testing" class="two testing" aria-labelledby="testTitle">
+  <figure class="prototype">
+    <button class="photo" data-gallery="1" aria-label="View the prototype gallery" data-label="打开原型相册">
+      <img src="assets/prototype.webp" alt="The physical prototype shown in Figure 1b of our paper" data-alt="最终论文图 1(b) 中的透明外壳整机" loading="lazy">
+      <span class="magnify"><svg class="icon"><use href="#expand"/></svg></span>
+    </button>
+    <figcaption>
+      <span id="shotName" aria-live="polite"></span>
+      <div class="controls">
+        <button id="previousShot" aria-label="Previous test image" data-label="上一张实验图"><svg class="icon"><use href="#go"/></svg></button>
+        <span id="shotCount"></span>
+        <button id="nextShot" aria-label="Next test image" data-label="下一张实验图"><svg class="icon"><use href="#go"/></svg></button>
+      </div>
+    </figcaption>
+  </figure>
+  <div class="results">
+    <h2 id="testTitle" data-zh="台架实验">Bench tests</h2>
+    <p data-zh="我们分别测试了单腔吸附、驻位吸盘和底盘转向，并在电脑上评估了污渍检测算法。整机竖直贴壁清洁仍待验证。">We tested suction, stationary cups and steering separately, then evaluated stain detection on a computer. A full cleaning cycle on a vertical wall is still ahead.</p>
+    <div class="records">
+      <details name="tests" open>
+        <summary><span data-zh="单腔拉脱力">Single-chamber pull-off</span><strong>82.5 N</strong></summary>
+        <p data-zh="单腔在完整亚克力板上的法向拉脱力为 82.5 ± 1.9 N，居中跨 5 mm 缝隙时为 46.7 ± 0.4 N，下降 43.4%。电压 12 V，面积 225 cm²，每种工况 5 次，数值为均值 ± 样本标准差。">One 225 cm² chamber at 12 V averaged 82.5 ± 1.9 N on intact acrylic and 46.7 ± 0.4 N across a centred 5 mm gap. That’s a 43.4% drop. Each condition had five trials, reported as mean ± sample standard deviation.</p>
+        <p data-zh="若两腔受力可相加且另一腔不受影响，完整板面和单腔跨缝的双腔估算值分别为 165.0 N 和 129.2 N。这些是法向力估算，不能据此推断沿墙承载力。">If the forces add and the second chamber holds, estimated totals are 165.0 N on intact acrylic and 129.2 N with one over the gap. These estimates describe normal force. Carrying load along the wall requires a separate test.</p>
+        <button class="ref" data-gallery="5" data-zh="图 4–5 · 查看吸附结构">Figs. 4–5 · View suction module</button>
+      </details>
+      <details name="tests">
+        <summary><span data-zh="驻位吸盘最高平均吸力">Best mean cup force</span><strong>44.50 N</strong></summary>
+        <div class="holds"><div><span data-zh="干净面">Clean</span><strong>20 / 20</strong></div><div><span data-zh="有水膜">Wetted</span><strong>20 / 20</strong></div><div><span data-zh="污渍面">Stained</span><strong>0 / 20</strong></div></div>
+        <p data-zh="四种吸盘各在三种表面测试 5 次，共 60 次。在干净和有水膜的表面，四种吸盘全部吸附成功，多层硅胶 MP-40C 的平均吸力最高，分别为 44.50 N 和 38.00 N。有污渍时 20 次都未成功。后续将选用 MP-40C 并优先寻找干净落点。">Four cup designs faced three surface conditions, five times each. All held on clean and wetted surfaces. The multilayer MP-40C led at 44.50 N dry and 38.00 N wet. No cup held on stains in 20 attempts, so we chose the MP-40C and will look for clean anchor points.</p>
+        <div class="refs">
+          <button class="ref" data-dialog="cups" data-zh="查看全部 60 次实验数据">Explore all 60 trials</button>
+          <button class="ref" data-gallery="7" data-zh="图 6 · 四种吸盘">Fig. 6 · Cup designs</button>
+          <button class="ref" data-gallery="11" data-zh="图 7 · 吸力对照">Fig. 7 · Forces</button>
+        </div>
+      </details>
+      <details name="tests">
+        <summary><span data-zh="原地转向最大绝对误差">Largest turn error</span><strong>0.50°</strong></summary>
+        <p data-zh="在水平亚克力板上，左右原地转向 90° 各测 4 次。左、右平均绝对误差分别为 0.350° 和 0.265°，最大绝对误差为 0.50° 和 0.31°，平均用时 11.27 和 10.83 秒。实际清洁覆盖率仍待实测。">On horizontal acrylic we measured four 90° turns each way. Mean absolute errors were 0.350° left and 0.265° right. Maximum errors reached 0.50° and 0.31°, with mean times of 11.27 and 10.83 seconds. Actual cleaning coverage remains unmeasured.</p>
+        <button class="ref" data-dialog="turns" data-zh="表 7 · 地面转向测试">Table 7 · Ground-level turns</button>
+      </details>
+      <details name="tests">
+        <summary><span data-zh="污渍定位区域交并比">Stain region overlap</span><strong>63.81%</strong></summary>
+        <p data-zh="在 40 张开发图上，电脑运行的 YOLOv8n 加入光照校正和重叠切片后，有污渍图片的平均区域交并比（IoU）从 59.39% 升至 63.81%，反映预测区域与人工标注的重叠程度。全组 F1 从 57.88% 升至 61.01%。">We ran YOLOv8n on a computer with 40 development images. Lighting correction and overlapping tiles raised mean region IoU from 59.39% to 63.81% on the stained images. This measures how closely predicted areas match annotations. F1 across the set rose from 57.88% to 61.01%.</p>
+        <p data-zh="手电筒照明组共 20 张图，固定切片设置后，加光照校正使区域 IoU 从 64.21% 升至 72.05%。组合方法在原验证集和测试集上表现更差，效果依赖场景。">In the 20-image flashlight group, adding correction at fixed tiling raised region IoU from 64.21% to 72.05%. The combined method performed worse on the original validation and test sets, so the benefit depends on lighting and scene.</p>
+        <button class="ref" data-gallery="9" data-zh="图 9 · 查看识别对比">Fig. 9 · Compare results</button>
+      </details>
+    </div>
+    <button class="watch" data-dialog="film"><span class="circle"><svg class="icon"><use href="#play"/></svg></span><span data-zh="播放实验片段">Watch tests</span><span class="duration">00:21</span></button>
+  </div>
+</section>
+<section id="impact" class="two impact" aria-labelledby="impactTitle">
+  <div>
+    <div class="label" data-zh="预期公众影响">Intended public impact</div>
+    <h2 id="impactTitle" data-zh="少一次高空返工">One less trip on ropes</h2>
+    <p data-zh="如果住户发现窗上还有一道水痕，能不能在班组撤场前就找到它、擦掉它？这会影响窗外作业的人，也会影响楼里和楼下的人。">If a resident spots a streak, could the crew find it and fix it before packing up? The answer matters to people on both sides of the glass and on the street below.</p>
+  </div>
+  <div class="outcomes">
+    <div><h3 data-zh="清洁工">Cleaning crews</h3>
+      <p data-zh="我们的目标是让清洁工在地面查看疑点，决定哪里需要补擦。若整机通过安全与性能验证，就有机会减少为检查和返工而反复悬空作业的时间。">We want cleaners to review flagged panes from the ground and decide which need a second pass. If the robot proves safe and effective, crews could spend fewer hours on ropes inspecting and redoing work.</p></div>
+    <div><h3 data-zh="住户和行人">Residents and pedestrians</h3>
+      <p data-zh="住户报出窗号，物业就能调出同一扇窗的前后照片。若班组能当场处理问题，楼下入口或人行道就可能少一次临时封闭。">A resident could report a pane by number and the building manager could check its before-and-after photos. Resolving a complaint during the same visit could spare pedestrians another closure of an entrance or pavement.</p></div>
+    <div><h3 data-zh="用水和返工">Water and repeat work</h3>
+      <p data-zh="只补擦有残留的窗格，可能比整排重洗更省水。试点将对比每平方米验收面积的用水量和返工次数，检验是否真的有节省。">Rewashing one marked pane could use less water than repeating a whole row. In the pilot we’ll compare litres of water and repeat visits per accepted square metre to see whether the savings hold up.</p></div>
+  </div>
+</section>
+<section id="pilot" class="scene pilot" aria-labelledby="pilotTitle">
+  <img class="backdrop" src="assets/skyline.webp" alt="" loading="lazy">
+  <div class="copy">
+    <h2 id="pilotTitle" data-zh="从上海的一楼开始">Ground floor, Shanghai</h2>
+    <p data-zh="第一场拟议试点只选一栋办公楼的一片低层玻璃。物业支付固定试点费，由现有承包商在监督下操作。">For our first pilot, we’re proposing one ground-floor glass section of a Shanghai office building. The property manager would pay a fixed fee and the building’s contractor would operate the robot under supervision.</p>
+    <p data-zh="我们计划和现有方法比较每平方米验收面积的用水、人工、返工及高空作业工时。">We’d compare water use, labour, repeat visits and time spent working at height per square metre approved by the customer.</p>
+    <button class="button" data-dialog="plan" data-zh="试点与预算">Pilot plan &amp; costs</button>
+  </div>
+</section>
+<section id="team" class="two team" aria-labelledby="teamTitle">
+  <div>
+    <h2 id="teamTitle" data-zh="我们三个人">Our team</h2>
+    <p data-zh="我们是三名学生。造出一台能爬墙的机器只是工作的开头。我们还想知道，清洁工能不能少上一次高楼，物业又凭什么确认这扇窗已经擦干净了。">We’re three students building a robot for the people who clean and manage high-rises. Our question goes beyond how to climb a wall. What evidence would let a crew finish a job without sending someone back up?</p>
+    <a class="text-link" href="https://conrad.spacecenter.org/the-challenge/innovation-stage/" target="_blank" rel="noopener noreferrer"><span data-zh="康莱德挑战赛 2026–27">Conrad Challenge 2026–27</span><svg class="icon diagonal"><use href="#go"/></svg></a>
+  </div>
+  <dl>
+    <div><dt>Mark</dt><dd data-zh="机械设计与装配、运动控制和污渍识别实验">Mechanical design, assembly, motion control and vision tests</dd></div>
+    <div><dt>Annie</dt><dd data-zh="客户需求、现场作业流程与试点设计">Customer needs, cleaning workflows and pilot design</dd></div>
+    <div><dt>David</dt><dd data-zh="成本测算、现场可行性与服务定价">Cost analysis, deployment feasibility and service pricing</dd></div>
+  </dl>
+</section>
+</main>
+<footer>
+  <a class="brand" href="#home" aria-label="Verta home" data-label="Verta 首页"><svg aria-hidden="true"><use href="#logotype"/></svg></a>
+  <button class="small" data-dialog="credits" data-zh="资料与图像说明">Sources &amp; imagery</button>
+  <a class="small" href="#home"><span data-zh="回到顶部">Back to top</span><svg class="icon up"><use href="#go"/></svg></a>
+</footer>
+<dialog id="overlay" aria-labelledby="popupTitle">
+  <button class="dismiss" aria-label="Close dialog" data-label="关闭窗口" autofocus><svg class="icon"><use href="#close"/></svg></button>
+  <div id="inside"></div>
+</dialog>
+</body></html>
