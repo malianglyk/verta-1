@@ -44,17 +44,42 @@
 .readings div span{text-align:left;color:#b5c7d9}
 .readings b{font-weight:480}
 .readings em{grid-column:2/-1;font-style:normal;color:#b5c7d9}
-.impact{align-items:start;gap:9vw;min-height:auto;grid-template-columns:42fr 58fr}
-.impact h2{margin:.36em 0 .42em;max-width:12ch;text-wrap:balance}
-.impact .label{color:#a9bfd3}
-.outcomes>div{border-top:1px solid var(--line);padding:24px 0 32px}
+.impact{min-height:max(100svh,56vw);gap:8vw;grid-template-columns:45fr 55fr;padding-block:max(9vw,114px) max(5.8vw,72px);background:#05111d;overflow:hidden}
+.impact .backdrop{object-position:17% 20%}
+.impact:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#010713e3 0%,#01081395 26%,transparent 55%),linear-gradient(90deg,transparent 36%,#020b1859 56%,#02091563)}
+.impactIntro{align-self:end;text-shadow:0 2px 16px #02060dde}
+.impact h2{margin:.3em 0 .36em;max-width:12ch;text-wrap:balance}
+.impact .label{color:#ddeaf8;letter-spacing:.11em}
+.impactIntro p{max-width:32em;color:#f0f4f9}
+.outcomes>div{border-top:1px solid #bddeff59;padding:clamp(19px,1.8vw,32px) 0 clamp(24px,2.25vw,46px)}
 .outcomes>div:last-child{padding-bottom:0}
 .outcomes h3{margin-bottom:.5em;font-size:clamp(20px,1.52vw,30px)}
-.outcomes p{font-size:clamp(15px,1.08vw,20px)}
+.outcomes p{font-size:clamp(15px,1.08vw,20px);color:#dce6f0}
+@media(min-width:761px) and (max-width:1130px) and (orientation:landscape){
+ .impact{gap:6vw;padding-block:100px 60px}
+ .impact .backdrop{object-position:26% 20%}
+ .impactIntro p{font-size:15px}
+ .impact h2{font-size:clamp(34px,4.1vw,46px)}
+}
+@media(min-width:1350px) and (min-aspect-ratio:2/1){
+ .impact{min-height:100svh;padding-block:6vw 3.6vw}
+ .impactIntro{padding-top:18vw}
+ .impact .backdrop{object-position:17% 26%}
+ .impact h2{max-width:none;font-size:clamp(48px,3.1vw,78px)}
+ .impactIntro p{max-width:36em;font-size:clamp(15px,1vw,21px)}
+}
+@media(max-width:760px),(orientation:portrait){
+ .impact{display:flex;align-items:stretch;gap:38px;padding-block:min(71vw,590px) 80px;min-height:auto}
+ .impact .backdrop{height:min(108vw,890px);object-position:8% top}
+ .impact:after{background:linear-gradient(transparent 47%,#05111dc7 72%,#05111d 98%);height:min(108vw,890px)}
+ .impactIntro{align-self:stretch}
+ .impact h2{margin:.44em 0;max-width:15ch}
+ .impactIntro p,.outcomes p{max-width:38em}
+ .impact .label{font-size:11px}
+}
 @media(max-width:930px){
  .prototype figcaption{max-width:620px}
  .wide:has(#motionBar:not([hidden])) #renderBox{height:max(215px,calc(100dvh - 440px))}
- .impact{gap:44px}
 }
 @media(max-width:640px){
  .prototype figcaption{gap:10px}

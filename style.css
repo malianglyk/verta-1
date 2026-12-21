@@ -42,8 +42,22 @@ section{position:relative;isolation:isolate}
 .hero .backdrop{object-position:76% 50%}
 .hero{padding-bottom:max(14.7svh,112px)}
 .copy{width:min(42vw,640px)}
-.intro{width:48vw;animation:arrival .9s var(--ease) both}
+.intro{width:48vw}
 @keyframes arrival{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media screen and (prefers-reduced-motion:no-preference){
+  .entering{animation:copy-in .76s cubic-bezier(.16,.77,.24,1) var(--lag,0ms) backwards}
+  :is(h1,h2).entering{animation-name:title-in;animation-duration:.94s}
+  .records details[open]>:is(p,.holds,.refs,.ref){animation:copy-in .48s var(--ease) backwards}
+  @keyframes title-in{
+    from{opacity:0;translate:0 .46em;clip-path:inset(-10% -5% 85% -5%)}
+    70%{opacity:1;clip-path:inset(-10% -5% -12% -5%)}
+    to{opacity:1;translate:0;clip-path:inset(-10% -5% -12% -5%)}
+  }
+  @keyframes copy-in{
+    from{opacity:0;translate:0 21px}
+    to{opacity:1;translate:0}
+  }
+}
 h1,h2,h3,dt{line-height:1.02;text-wrap:balance}
 h1,h2{text-transform:uppercase;font-stretch:103%;font-weight:690;letter-spacing:-.035em}
 h1{font-size:clamp(72px,7.65vw,148px);font-stretch:108%;letter-spacing:-.045em;line-height:.96;margin-left:-.035em}
