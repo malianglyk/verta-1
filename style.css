@@ -139,19 +139,20 @@ details p{font-size:clamp(14px,1.02vw,19px);color:#bbc7d5;padding:0 1.4em 1.4em 
 .member{position:relative;isolation:isolate}
 .portrait{aspect-ratio:1/1.1;overflow:hidden;position:relative;background:#08121e;isolation:isolate}
 /* Anchor each photo at its own eye line, preserving the original proportions. */
-.mark{--size:145%;--top:-15%;--center:48%;--light:.92;--contrast:1.12}
-.annie{--size:131%;--top:0%;--center:47%;--light:1;--contrast:1.1}
-.david{--size:100%;--top:0%;--center:53.6%;--light:1.13;--contrast:1.24}
-.portrait img{position:absolute;height:var(--size);width:auto;max-width:none;top:var(--top);left:var(--center);translate:-50% 0;filter:grayscale(1) brightness(var(--light)) contrast(var(--contrast));transition:scale .9s var(--ease),filter .7s ease}
-.portrait:before,.portrait:after{content:"";position:absolute;inset:0;pointer-events:none}
-.portrait:before{z-index:1;background:linear-gradient(145deg,#829cba,#0b2548);mix-blend-mode:color;opacity:.49;transition:opacity .6s}
-.portrait:after{z-index:2;background:linear-gradient(0deg,#000 0%,#000916bf 14%,#0311240d 43%,transparent 67%),radial-gradient(ellipse 74% 79% at 50% 41%,transparent 31%,#04112554 70%,#020814c2)}
+.mark{--size:145%;--top:-15%;--center:48%}
+.annie{--size:131%;--top:0%;--center:47%}
+.david{--size:100%;--top:0%;--center:53.6%}
+.portrait img{position:absolute;height:var(--size);width:auto;max-width:none;top:var(--top);left:var(--center);translate:-50% 0}
+/* Keep the photographs in full colour. Shade only the area behind the caption. */
+.portrait:after{content:"";position:absolute;inset:66% 0 0;pointer-events:none;background:linear-gradient(transparent,#0009 43%,#000 100%)}
 .member figcaption{position:relative;margin-top:clamp(-111px,-5.4vw,-43px);padding:0 clamp(15px,1.85vw,46px)}
 .member h3{font-size:clamp(31px,3.3vw,72px);line-height:1;font-weight:660;letter-spacing:-.034em;text-transform:uppercase}
 .member p{font-size:clamp(15px,1.08vw,22px);max-width:21em;margin-top:.84em;line-height:1.5;color:#c3d0de;text-wrap:balance}
-@media (hover:hover) and (pointer:fine){
-  .member:hover img{scale:1.035;filter:grayscale(.15) brightness(var(--light)) contrast(var(--contrast))}
-  .member:hover .portrait:before{opacity:.15}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .member:before{content:"";position:absolute;z-index:1;inset:0 0 auto;height:2px;background:linear-gradient(90deg,#5fcaff,#fff 60%,#89d8ff);transform-origin:left;transform:scaleX(0);transition:transform .55s var(--ease);pointer-events:none}
+  .member:hover:before{transform:scaleX(1)}
+  .member h3{transition:letter-spacing .55s var(--ease)}
+  .member:hover h3{letter-spacing:.025em}
 }
 footer{position:relative;justify-content:space-between;margin:0 var(--pad);border-top:1px solid var(--line);padding:40px 0 50px}
 footer .brand{width:125px}
@@ -336,7 +337,7 @@ dialog[data-kind=gallery]{width:min(96vw,1440px);background:#000}
   .portraits{display:flex;flex-direction:column;gap:4px}
   .member{display:grid;grid-template-columns:minmax(0,44fr) minmax(0,56fr);align-items:center;background:#060e19}
   .portrait{aspect-ratio:auto;width:100%;height:100%;min-height:clamp(156px,44vw,264px)}
-  .portrait:after{background:linear-gradient(90deg,transparent 72%,#060e19),linear-gradient(0deg,#060e19c7,transparent 36%),radial-gradient(ellipse at center,transparent 32%,#02112473)}
+  .portrait:after{content:none}
   .member figcaption{margin:0;padding:16px 3.3vw 16px 2.6vw}
   .member h3{font-size:clamp(26px,6.8vw,36px)}
   .member p{font-size:clamp(13px,3.4vw,16px);margin-top:.68em}
