@@ -8,7 +8,7 @@
     '.mechIntro > *, .mechInfo, #openFigure, .inspect',
     '.results > h2, .results > p, .records > details, .results > .watch',
     '.impactIntro > *, .outcomes > div',
-    '.pilot .copy > *', '.team > div > *, .team dl > div'
+    '.pilot .copy > *', '.teamIntro > *, .member figcaption'
   ];
   const targets = groups.flatMap(selector => [...document.querySelectorAll(selector)]);
   const enter = new IntersectionObserver(entries => {

@@ -64,7 +64,7 @@ h1{font-size:clamp(72px,7.65vw,148px);font-stretch:108%;letter-spacing:-.045em;l
 h2{font-size:clamp(42px,4.25vw,86px);margin-left:-.03em}
 h3{font-size:clamp(22px,1.7vw,34px);font-weight:550;letter-spacing:-.018em;line-height:1.18}
 p{font-size:clamp(16px,1.18vw,22px);color:#d0d7df;line-height:1.6;text-wrap:pretty}
-.copy p,.results>p,.team p{margin-top:1.4em}
+.copy p,.results>p{margin-top:1.4em}
 .copy p{color:#f0f3f7;max-width:32em;text-shadow:0 1px 10px #0007}
 .copy p+p{margin-top:.9em}
 .intro p{font-size:clamp(19px,1.51vw,30px);line-height:1.38;max-width:21.5em;letter-spacing:.002em;margin-top:.78em;color:#fff;text-wrap:balance}
@@ -131,12 +131,28 @@ details[open] summary:after{background-size:100% 1px,0}
 summary strong{font-size:1.14em;font-weight:550}
 details p{font-size:clamp(14px,1.02vw,19px);color:#bbc7d5;padding:0 1.4em 1.4em 0}
 .duration{color:var(--faint);font-weight:450}
-.team{min-height:68svh;gap:10vw;grid-template-columns:46fr 54fr}
-.team .text-link{margin-top:2.2em}
-dl{border-top:1px solid var(--line)}
-dl div{display:grid;grid-template-columns:35fr 65fr;align-items:center;padding:2.1em 0;gap:18px;border-bottom:1px solid var(--line)}
-dt{font-size:clamp(25px,2.3vw,45px);letter-spacing:-.03em;font-weight:510}
-dd{font-size:clamp(15px,1.08vw,20px);color:#ced6de;max-width:21em}
+.team{padding:calc(var(--header) + 3.2vw) var(--pad) clamp(58px,6vw,120px);background:#000}
+.teamIntro{display:flex;align-items:center;justify-content:space-between;gap:5vw;margin-bottom:clamp(36px,3.8vw,84px)}
+.teamIntro h2{font-size:clamp(48px,6.1vw,122px);line-height:.98;letter-spacing:-.045em}
+.teamIntro p{width:min(42vw,36em);font-size:clamp(16px,1.16vw,23px);line-height:1.55;text-wrap:balance}
+.portraits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(5px,.68vw,18px)}
+.member{position:relative;isolation:isolate}
+.portrait{aspect-ratio:1/1.1;overflow:hidden;position:relative;background:#08121e;isolation:isolate}
+/* Anchor each photo at its own eye line, preserving the original proportions. */
+.mark{--size:145%;--top:-15%;--center:48%;--light:.92;--contrast:1.12}
+.annie{--size:131%;--top:0%;--center:47%;--light:1;--contrast:1.1}
+.david{--size:100%;--top:0%;--center:53.6%;--light:1.13;--contrast:1.24}
+.portrait img{position:absolute;height:var(--size);width:auto;max-width:none;top:var(--top);left:var(--center);translate:-50% 0;filter:grayscale(1) brightness(var(--light)) contrast(var(--contrast));transition:scale .9s var(--ease),filter .7s ease}
+.portrait:before,.portrait:after{content:"";position:absolute;inset:0;pointer-events:none}
+.portrait:before{z-index:1;background:linear-gradient(145deg,#829cba,#0b2548);mix-blend-mode:color;opacity:.49;transition:opacity .6s}
+.portrait:after{z-index:2;background:linear-gradient(0deg,#000 0%,#000916bf 14%,#0311240d 43%,transparent 67%),radial-gradient(ellipse 74% 79% at 50% 41%,transparent 31%,#04112554 70%,#020814c2)}
+.member figcaption{position:relative;margin-top:clamp(-111px,-5.4vw,-43px);padding:0 clamp(15px,1.85vw,46px)}
+.member h3{font-size:clamp(31px,3.3vw,72px);line-height:1;font-weight:660;letter-spacing:-.034em;text-transform:uppercase}
+.member p{font-size:clamp(15px,1.08vw,22px);max-width:21em;margin-top:.84em;line-height:1.5;color:#c3d0de;text-wrap:balance}
+@media (hover:hover) and (pointer:fine){
+  .member:hover img{scale:1.035;filter:grayscale(.15) brightness(var(--light)) contrast(var(--contrast))}
+  .member:hover .portrait:before{opacity:.15}
+}
 footer{position:relative;justify-content:space-between;margin:0 var(--pad);border-top:1px solid var(--line);padding:40px 0 50px}
 footer .brand{width:125px}
 .small{position:relative;font-size:11px;padding-block:14px;gap:10px}
@@ -220,7 +236,7 @@ dialog[data-kind=gallery]{width:min(96vw,1440px);background:#000}
   .brand{width:142px}
   .copy{width:48vw}
   .system{grid-template-columns:43fr 57fr;gap:1vw}
-  .testing,.team{gap:5vw}
+  .testing{gap:5vw}
   .testing{grid-template-columns:42fr 58fr}
   .photo{height:56vw}
   .two{min-height:auto}
@@ -237,7 +253,6 @@ dialog[data-kind=gallery]{width:min(96vw,1440px);background:#000}
   .system{padding-inline:var(--pad);gap:5vw}
   .mechanisms button{font-size:11px}
   .film>div{padding:32px}
-  .team{gap:6vw}
 }
 @media(max-width:760px),(orientation:portrait) and (max-width:1100px){
   :root{--header:72px;--edge:6vw;--pad:6.4vw}
@@ -286,8 +301,6 @@ dialog[data-kind=gallery]{width:min(96vw,1440px);background:#000}
   .system .text-link{justify-self:start;margin-top:12px}
   .photo{height:clamp(315px,80vw,580px)}
   .testing{gap:36px}
-  .team{gap:24px}
-  .team .text-link{margin-top:16px}
   dl div{padding:22px 0}
   .film,.demo{display:block}
   .film video{max-height:47dvh;object-fit:contain;width:100%}
@@ -312,6 +325,21 @@ dialog[data-kind=gallery]{width:min(96vw,1440px);background:#000}
   .small{font-size:10px}
   .dismiss{top:9px;right:9px}
   html:lang(zh) .mechanisms{gap:8vw}
+}
+@media(max-width:860px){
+  .teamIntro{display:block;margin-bottom:32px}
+  .teamIntro h2{font-size:clamp(41px,8.8vw,64px)}
+  .teamIntro p{width:auto;margin-top:1em;max-width:37em}
+}
+@media(max-width:680px){
+  .team{padding-block:calc(var(--header) + 22px) 48px}
+  .portraits{display:flex;flex-direction:column;gap:4px}
+  .member{display:grid;grid-template-columns:minmax(0,44fr) minmax(0,56fr);align-items:center;background:#060e19}
+  .portrait{aspect-ratio:auto;width:100%;height:100%;min-height:clamp(156px,44vw,264px)}
+  .portrait:after{background:linear-gradient(90deg,transparent 72%,#060e19),linear-gradient(0deg,#060e19c7,transparent 36%),radial-gradient(ellipse at center,transparent 32%,#02112473)}
+  .member figcaption{margin:0;padding:16px 3.3vw 16px 2.6vw}
+  .member h3{font-size:clamp(26px,6.8vw,36px)}
+  .member p{font-size:clamp(13px,3.4vw,16px);margin-top:.68em}
 }
 @media(max-aspect-ratio:4/5){
   .hero .backdrop{height:min(72%,131vw);object-position:93% center}
